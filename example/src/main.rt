@@ -1,0 +1,31 @@
+// Copyright 2026 The crc32fast-rattle Authors
+// SPDX-License-Identifier: GPL-3.0-only
+
+//! Computes checksums, and proves something about a function that does.
+
+#![targets("x86_64-linux")]
+
+use crc32fast::Hasher;
+
+ghost { from Rattle.crc32fast.specs use crc32 };
+
+/// The checksum of a message in two parts, each with a checksum of its own. The contract says that the cut makes no
+/// difference.
+#[total]
+pub fn of_parts(head: &[u8], body: &[u8]) -> u32
+    ensures { result ≡ crc32 (head.now ++ body.now) }
+{
+    let mut first = Hasher::new();
+    first.update(head);
+    let mut second = Hasher::new();
+    second.update(body);
+    first.combine(&second);
+    first.finalize()
+}
+
+#[unconfined]
+fn main() {
+    assert!(crc32fast::hash(b"123456789") == 0xcbf4_3926);
+    assert!(of_parts(b"1234", b"56789") == 0xcbf4_3926);
+    println!("the checksum of \"123456789\" is {:08x}", of_parts(b"1234", b"56789"));
+}

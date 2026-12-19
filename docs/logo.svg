@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="crc32fast-rattle: a ring of bits with an arrow, and a check mark, between brackets">
+  <rect width="128" height="128" rx="28" fill="#16213a"/>
+  <g fill="none" stroke="#4f6fa8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 34 H16 V94 H26"/>
+    <path d="M102 34 H112 V94 H102"/>
+  </g>
+  <g fill="none" stroke="#7fa7ff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M88 47 A29 29 0 1 0 93 67"/>
+    <path d="M91 32 L89 48 L73 47"/>
+  </g>
+  <path d="M51 64 L61 75 L80 51" fill="none" stroke="#5fe3a1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

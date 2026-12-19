@@ -1,0 +1,15 @@
+{
+  "name": "crc32fast-rattle",
+  "owner": {
+    "name": "jiayaoqijia",
+    "url": "https://github.com/jiayaoqijia"
+  },
+  "description": "Use crc32fast-rattle, a proved CRC-32 checksum (as in gzip, zip and PNG) for Rattle: of a slice, of pieces, and of two parts from their own checksums.",
+  "plugins": [
+    {
+      "name": "crc32fast-rattle",
+      "source": "./",
+      "description": "Use crc32fast-rattle, a proved CRC-32 checksum (as in gzip, zip and PNG) for Rattle: of a slice, of pieces, and of two parts from their own checksums."
+    }
+  ]
+}

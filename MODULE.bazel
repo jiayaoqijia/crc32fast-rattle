@@ -1,0 +1,13 @@
+"""The CRC-32 checksum in Rattle, with proofs.
+
+Rattle has no package manager, so this module finds Rattle by path: clone
+https://github.com/anthropics/rattle beside this repository, or change the path below.
+"""
+
+module(name = "crc32fast_rattle")
+
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    path = "../rattle/rattle",
+)

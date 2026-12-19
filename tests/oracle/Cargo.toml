@@ -1,0 +1,12 @@
+# Writes cases for the vector test, with the checksums that the Rust crate gives.
+[package]
+name = "oracle"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+publish = false
+
+[dependencies]
+crc32fast = "=1.5.6"
+
+# No overflow checks: the crate's count of bytes wraps in a release build, as this library's always does.

@@ -1,0 +1,18 @@
+-- Copyright 2026 The crc32fast-rattle Authors
+-- SPDX-License-Identifier: GPL-3.0-only
+
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Prim.Native.Nat use ◌%◌, ◌^◌
+from Rattle.core.specs.Lemmas.Auto use auto
+from Rattle.crc32fast.specs use combined, crc32
+from Rattle.crc32fast.specs.Lemmas use combined-append
+from Rattle.example.crate.needs use of_parts-returns-goal
+from std.Path use ap, ◌∙◌, ◌≡◌
+
+pub ruleset default_tactic = (auto)
+
+pub of_parts-returns {𝓁} : of_parts-returns-goal {𝓁}
+of_parts-returns known =
+    grind (combined-append known.args.head.now known.args.body.now)
